@@ -3,6 +3,18 @@ import os
 import time
 from dotenv import load_dotenv
 
+import builtins
+from datetime import datetime, timedelta, timezone
+
+VN_TZ = timezone(timedelta(hours=7))
+
+def print(*args, **kwargs):
+    now = datetime.now(VN_TZ).strftime("%Y-%m-%d %H:%M:%S")
+    kwargs.setdefault("flush", True)
+    builtins.print(f"[{now}]", *args, **kwargs)
+
+
+
 load_dotenv()
 
 # Xử lý khóa riêng tư (đề phòng trường hợp ký tự xuống dòng bị escape thành \n trong Secrets)
