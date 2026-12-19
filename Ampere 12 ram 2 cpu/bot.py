@@ -106,9 +106,9 @@ for i in range(1, total_attempts + 1):
 
     except oci.exceptions.ServiceError as e:
         if "Out of host capacity" in str(e) or e.status == 500:
-            print("-> Capacity Unavailable. Resting 60 seconds...")
+            print("-> Capacity Unavailable. Resting 150 seconds...")
         elif e.status == 429:
-            print("-> Too Many Requests (Rate limited). Resting 60 seconds...")
+            print("-> Too Many Requests (Rate limited). Resting 150 seconds...")
         else:
             print(f"-> API Error ({e.status}): {e.message}")
 
