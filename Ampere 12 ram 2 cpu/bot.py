@@ -113,4 +113,4 @@ for i in range(1, total_attempts + 1):
             print(f"-> API Error ({e.status}): {e.message}")
 
     if i < total_attempts:
-        time.sleep(60)
+        time.sleep(150)
